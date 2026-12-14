@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Алина Соколова — Маникюр и педикюр в Астрахани</title>
+  <style>
+    :root {
+      --bg: #fbf8f6;
+      --surface: #ffffff;
+      --surface-soft: #f5eeea;
+      --text: #1f1a18;
+      --muted: #6f6560;
+      --accent: #b86b5c;
+      --accent-dark: #975245;
+      --border: #eadfd9;
+      --ok: #2f7d5b;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(31, 26, 24, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 88px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #efe3dd;
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 26px 20px 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #f9f2ee 100%);
+    }
+
+    .avatar {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e7c6bc 0%, #b86b5c 100%);
+      color: #fff;
+      font-size: 28px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 1px;
+      box-shadow: 0 8px 20px rgba(184, 107, 92, 0.25);
+    }
+
+    h1 {
+      font-size: 24px;
+      line-height: 1.2;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .meta-pill {
+      font-size: 12px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .price-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .price-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fffdfb;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .price-item.selected {
+      border-color: var(--accent);
+      background: #fdf4f1;
+    }
+
+    .price-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .price-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .price-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .price-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .price-pick {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .work-card {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .work-preview {
+      height: 124px;
+      display: flex;
+      align-items: flex-end;
+      padding: 10px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .w1 { background: linear-gradient(135deg, #d7b2a8, #9d685c); }
+    .w2 { background: linear-gradient(135deg, #e5d2cb, #b88c7e); }
+    .w3 { background: linear-gradient(135deg, #cbb8c4, #846a7d); }
+    .w4 { background: linear-gradient(135deg, #d8c2b0, #9a7d65); }
+
+    .work-caption {
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--muted);
+      background: #fff;
+    }
+
+    .trust-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .trust-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 13px;
+    }
+
+    .trust-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      color: var(--accent-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .windows-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .slot-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .slot-chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(251, 248, 246, 0.94);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      z-index: 20;
+    }
+
+    .sticky-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sticky-info {
+      font-size: 12px;
+      color: var(--muted);
+      min-width: 0;
+    }
+
+    .sticky-info strong {
+      display: block;
+      color: var(--text);
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card hero">
+      <div class="badge"><span class="badge-dot"></span>Открыта запись на декабрь</div>
+      <div class="avatar">АС</div>
+      <h1>Алина Соколова</h1>
+      <p class="subtitle">Маникюр, укрепление и педикюр с гарантией носки 3–4 недели</p>
+
+      <div class="meta-row">
+        <span class="meta-pill">📍 Астрахань, Кировский р-н</span>
+        <span class="meta-pill">★ 5.0 (48 отзывов)</span>
+        <span class="meta-pill">⏱ От 1 ч 20 мин</span>
+      </div>
+
+      <div class="btn-row">
+        <a id="tgHeroBtn" class="btn btn-primary" href="#book">Записаться в TG</a>
+        <a class="btn btn-secondary" href="https://vk.com/" target="_blank" rel="noopener">Написать в VK</a>
+      </div>
+    </section>
+
+    <section class="card" id="prices">
+      <div class="section-head">
+        <h2>Прайс-лист</h2>
+        <span class="hint">Нажмите для выбора</span>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-cat="manicure">Маникюр</button>
+        <button class="tab-btn" data-cat="pedicure">Педикюр</button>
+        <button class="tab-btn" data-cat="extra">Дизайн / Снятие</button>
+      </div>
+
+      <div id="priceList" class="price-list"></div>
+    </section>
+
+    <section class="card" id="book">
+      <div class="section-head">
+        <h2>Ближайшие окошки</h2>
+        <span class="hint">Астрахань, ул. Кирова</span>
+      </div>
+      <p class="hint">Выберите удобный день — текст сообщения в Telegram подставится сам:</p>
+      <div class="windows-wrap" id="slotsWrap">
+        <button class="slot-chip active" data-slot="Завтра, 14:00">Завтра · 14:00</button>
+        <button class="slot-chip" data-slot="Послезавтра, 11:30">Послезавтра · 11:30</button>
+        <button class="slot-chip" data-slot="Пятница, 18:00">Пятница · 18:00</button>
+        <button class="slot-chip" data-slot="Суббота, 13:00">Суббота · 13:00</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Примеры работ</h2>
+        <span class="hint">Свои фото подставим за 2 мин</span>
+      </div>
+      <div class="gallery-grid">
+        <div class="work-card">
+          <div class="work-preview w1">Молочный нюд + укрепление</div>
+          <div class="work-caption">Носка 4 недели без отслоек</div>
+        </div>
+        <div class="work-card">
+          <div class="work-preview w2">Тонкий френч на квадрат</div>
+          <div class="work-caption">Работа за 1 час 40 минут</div>
+        </div>
+        <div class="work-card">
+          <div class="work-preview w3">Винный глянец к празднику</div>
+          <div class="work-caption">Выравнивание базой + топ</div>
+        </div>
+        <div class="work-card">
+          <div class="work-preview w4">Смарт-педикюр + гель-лак</div>
+          <div class="work-caption">Гладкие пятки и тонкое покрытие</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Почему ко мне возвращаются</h2>
+      </div>
+      <div class="trust-list">
+        <div class="trust-row">
+          <span class="trust-icon">✓</span>
+          <div><strong>100% стерильность:</strong> сухожар ГП-10, крафт-пакет вскрываю при вас, одноразовые пилки.</div>
+        </div>
+        <div class="trust-row">
+          <span class="trust-icon">✓</span>
+          <div><strong>Гарантия 7 дней:</strong> если случится скол или трещина — бесплатно переделаю ноготь.</div>
+        </div>
+        <div class="trust-row">
+          <span class="trust-icon">✓</span>
+          <div><strong>Уютный кабинет в центре:</strong> удобная парковка рядом, чай/кофе и фильмы во время процедуры.</div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">Демо-страница для портфолио · Обновляется без абонентской платы</p>
+  </main>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="sticky-info">
+        <strong id="selectedSummary">Комплекс «Снятие + маникюр + гель-лак»</strong>
+        <span id="selectedSlotText">Окошко: Завтра, 14:00 · 1 600 ₽</span>
+      </div>
+      <a id="tgStickyBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener">Записаться</a>
+    </div>
+  </div>
+
+  <script>
+    const TELEGRAM_USERNAME = "your_telegram"; // заменить на ник мастера без @
+
+    const catalog = {
+      manicure: [
+        { name: "Снятие + маникюр + гель-лак", desc: "Выравнивание и тонкое покрытие встык к кутикуле", price: "1 600 ₽" },
+        { name: "Укрепление гелем + покрытие", desc: "Для тонких и ослабленных ногтей, носка до 4 недель", price: "1 900 ₽" },
+        { name: "Комбинированный маникюр без покрытия", desc: "Чистая кутикула, форма и уходовое масло", price: "900 ₽" },
+        { name: "Наращивание ногтей (длина S/M)", desc: "Верхние формы, аккуратная архитектура", price: "2 400 ₽" }
+      ],
+      pedicure: [
+        { name: "Пальчики + покрытие гель-лак", desc: "Обработка кутикулы и стойкое покрытие", price: "1 500 ₽" },
+        { name: "Смарт-педикюр (стопа + пальцы + гель-лак)", desc: "Полный уход за стопой дисками и покрытие", price: "2 100 ₽" },
+        { name: "Гигиенический смарт-педикюр", desc: "Без покрытия, с увлажняющим кремом", price: "1 500 ₽" }
+      ],
+      extra: [
+        { name: "Френч / лунки (все ногти)", desc: "Идеально ровная линия улыбки", price: "+300 ₽" },
+        { name: "Стемпинг / фольга / дизайн (1–2 ногтя)", desc: "Акцент на пару пальцев или блёстки", price: "+150 ₽" },
+        { name: "Снятие чужого покрытия без переделки", desc: "Бережное снятие и шлифовка", price: "400 ₽" }
+      ]
+    };
+
+    let currentCat = "manicure";
+    let selectedService = catalog.manicure[0];
+    let selectedSlot = "Завтра, 14:00";
+
+    const priceListEl = document.getElementById("priceList");
+    const summaryEl = document.getElementById("selectedSummary");
+    const slotTextEl = document.getElementById("selectedSlotText");
+    const tgStickyBtn = document.getElementById("tgStickyBtn");
+    const tgHeroBtn = document.getElementById("tgHeroBtn");
+
+    function updateBookingLinks() {
+      summaryEl.textContent = selectedService.name;
+      slotTextEl.textContent = `Окошко: ${selectedSlot} · ${selectedService.price}`;
+      const msg = `Здравствуйте! Хочу записаться на «${selectedService.name}» (${selectedService.price}). Удобное время: ${selectedSlot}.`;
+      const url = `https://t.me/${TELEGRAM_USERNAME}?text=${encodeURIComponent(msg)}`;
+      tgStickyBtn.href = url;
+      tgHeroBtn.href = url;
+      tgHeroBtn.target = "_blank";
+      tgHeroBtn.rel = "noopener";
+    }
+
+    function renderPrices() {
+      priceListEl.innerHTML = "";
+      catalog[currentCat].forEach((item) => {
+        const isSelected = item.name === selectedService.name;
+        const card = document.createElement("div");
+        card.className = "price-item" + (isSelected ? " selected" : "");
+        card.innerHTML = `
+          <div>
+            <div class="price-name">${item.name}</div>
+            <div class="price-desc">${item.desc}</div>
+          </div>
+          <div class="price-right">
+            <div class="price-val">${item.price}</div>
+            <div class="price-pick">${isSelected ? "Выбрано ✓" : "Выбрать"}</div>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          selectedService = item;
+          renderPrices();
+          updateBookingLinks();
+        });
+        priceListEl.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        renderPrices();
+      });
+    });
+
+    document.querySelectorAll(".slot-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".slot-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        selectedSlot = chip.dataset.slot;
+        updateBookingLinks();
+      });
+    });
+
+    renderPrices();
+    updateBookingLinks();
+  </script>
+</body>
+</html>
