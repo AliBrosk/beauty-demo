@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lavanda — Салон красоты, массаж и SPA в Астрахани</title>
+  <style>
+    :root {
+      --bg: #f7f5fa;
+      --surface: #ffffff;
+      --surface-soft: #efebf5;
+      --text: #1f1b24;
+      --muted: #675f73;
+      --accent: #6d4c8c;
+      --accent-dark: #543870;
+      --border: #e4dced;
+      --star: #d9822b;
+      --ok: #2f7d5b;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(31, 27, 36, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 92px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { width: 100%; max-width: 480px; margin: 0 auto; padding: 16px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 24px 20px 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #f3eff9 100%);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #eae2f3;
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .badge-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+
+    .avatar-img {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+      box-shadow: 0 8px 20px rgba(109, 76, 140, 0.2);
+      display: block;
+    }
+
+    h1 { font-size: 25px; line-height: 1.2; margin-bottom: 6px; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+
+    .meta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .meta-pill {
+      font-size: 12px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
+
+    .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    h2 { font-size: 18px; letter-spacing: -0.01em; }
+    .hint { font-size: 12px; color: var(--muted); }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06); }
+
+    .service-list { display: flex; flex-direction: column; gap: 8px; }
+    .service-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fdfcff;
+      cursor: pointer;
+    }
+    .service-item.selected { border-color: var(--accent); background: #f5effa; }
+    .service-name { font-size: 14px; font-weight: 600; }
+    .service-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .service-pick { font-size: 11px; color: var(--accent-dark); font-weight: 600; flex-shrink: 0; }
+
+    .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .work-card { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); cursor: pointer; }
+    .work-img { width: 100%; height: 150px; object-fit: cover; display: block; background: var(--surface-soft); }
+    .work-caption { padding: 8px 10px; font-size: 12px; color: var(--muted); }
+
+    .reviews-list { display: flex; flex-direction: column; gap: 10px; }
+    .review-card { padding: 14px; border: 1px solid var(--border); border-radius: 14px; background: #fdfcff; }
+    .review-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 13px; }
+    .review-author { font-weight: 600; }
+    .review-stars { color: var(--star); font-weight: 700; font-size: 12px; }
+    .review-text { font-size: 13px; color: #36303d; }
+    .review-date { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+    .info-rows { display: flex; flex-direction: column; gap: 10px; font-size: 13px; margin-bottom: 14px; }
+    .info-row { display: flex; gap: 10px; align-items: flex-start; }
+    .info-icon {
+      width: 26px; height: 26px; border-radius: 8px; background: var(--surface-soft);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px;
+    }
+
+    .sticky-bar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: rgba(247, 245, 250, 0.95); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); padding: 10px 16px; z-index: 20;
+    }
+    .sticky-inner { max-width: 480px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .sticky-info { font-size: 12px; color: var(--muted); min-width: 0; }
+    .sticky-info strong { display: block; color: var(--text); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(18, 15, 22, 0.88);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-inner { max-width: 460px; width: 100%; text-align: center; }
+    .lightbox-inner img { width: 100%; max-height: 76vh; object-fit: contain; border-radius: 14px; }
+    .lightbox-cap { color: #f3eff7; font-size: 13px; margin-top: 10px; }
+
+    .footer-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card hero">
+      <div class="badge"><span class="badge-dot"></span>Ежедневно · 08:00–20:00 по записи</div>
+      <img class="avatar-img" src="img/barrel.jpg" alt="Салон красоты и SPA Lavanda" />
+      <h1>Lavanda</h1>
+      <p class="subtitle">Салон красоты, массажа и SPA в Астрахани: кедровая фитобочка, коррекция фигуры, ногти и уход</p>
+
+      <div class="meta-row">
+        <span class="meta-pill">📍 ул. Кирова, 36, оф. 212</span>
+        <span class="meta-pill">★ 4.5 (2ГИС)</span>
+        <span class="meta-pill">📶 Wi-Fi для гостей</span>
+      </div>
+
+      <div class="btn-row">
+        <a id="waHeroBtn" class="btn btn-primary" href="https://wa.me/79050608963" target="_blank" rel="noopener">Записаться в WA</a>
+        <a class="btn btn-secondary" href="tel:+79050608963">Позвонить</a>
+      </div>
+    </section>
+
+    <section class="card" id="services">
+      <div class="section-head">
+        <h2>Направления салона</h2>
+        <span class="hint">Выберите для записи</span>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-cat="spa">Массаж и SPA</button>
+        <button class="tab-btn" data-cat="nails">Ногти и Брови</button>
+        <button class="tab-btn" data-cat="cosmo">Косметология</button>
+      </div>
+
+      <div id="serviceList" class="service-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Атмосфера салона</h2>
+        <span class="hint">Нажмите на фото</span>
+      </div>
+      <div class="gallery-grid">
+        <div class="work-card" data-cap="Кедровая фитобочка на травах в уютном кабинете">
+          <img class="work-img" src="img/barrel.jpg" alt="Кедровая фитобочка Lavanda" loading="lazy" />
+          <div class="work-caption">Кедровая фитобочка</div>
+        </div>
+        <div class="work-card" data-cap="Зона отдыха и ожидания для гостей салона">
+          <img class="work-img" src="img/lounge.jpg" alt="Зона отдыха Lavanda" loading="lazy" />
+          <div class="work-caption">Зона отдыха</div>
+        </div>
+        <div class="work-card" data-cap="Кабинет 212 на 2 этаже — вход со стороны ул. Кирова, 36">
+          <img class="work-img" src="img/door.jpg" alt="Вход в кабинет 212 Lavanda" loading="lazy" />
+          <div class="work-caption">Кабинет 212</div>
+        </div>
+        <div class="work-card" data-cap="Вход в здание на ул. Кирова, 36 (19 парковок рядом)">
+          <img class="work-img" src="img/entrance.jpg" alt="Вход в здание Кирова 36" loading="lazy" />
+          <div class="work-caption">Вход · Кирова, 36</div>
+        </div>
+        <div class="work-card" data-cap="Кабинет для массажа и SPA-процедур">
+          <img class="work-img" src="img/decor-1.jpg" alt="Интерьер массажного кабинета" loading="lazy" />
+          <div class="work-caption">Массажный кабинет</div>
+        </div>
+        <div class="work-card" data-cap="Уютный интерьер в спокойных тонах">
+          <img class="work-img" src="img/decor-2.jpg" alt="Интерьер салона Lavanda" loading="lazy" />
+          <div class="work-caption">Интерьер студии</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Отзывы гостей (2ГИС)</h2>
+        <span class="hint">Рейтинг 4.5 ★</span>
+      </div>
+      <div class="reviews-list">
+        <div class="review-card">
+          <div class="review-top">
+            <span class="review-author">Sabina Ruslanovna</span>
+            <span class="review-stars">★★★★★</span>
+          </div>
+          <p class="review-text">Огромная благодарность Ралине за профессиональный массаж! Уже после первого сеанса ушло напряжение в шее и спине. В салоне очень чисто, уютно и комфортно.</p>
+          <div class="review-date">2ГИС · 9 сентября 2026</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <span class="review-author">Динара Канаева</span>
+            <span class="review-stars">★★★★★</span>
+          </div>
+          <p class="review-text">Прошла курс процедур по коррекции фигуры у специалиста Нины — индивидуальная программа, заметный результат и подтянутая кожа.</p>
+          <div class="review-date">2ГИС · 4 апреля 2026</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <span class="review-author">Машуля Дубинина</span>
+            <span class="review-stars">★★★★★</span>
+          </div>
+          <p class="review-text">Очень хороший массажный салон. Отдельное спасибо массажисту Анне — грамотный и внимательный специалист, атмосфера располагает к расслаблению.</p>
+          <div class="review-date">2ГИС · 22 марта 2026</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Адрес и контакты</h2>
+      </div>
+      <div class="info-rows">
+        <div class="info-row">
+          <span class="info-icon">📍</span>
+          <div><strong>ул. Кирова, 36, офис 212 (2 этаж)</strong><br />Кировский район, 1 мин от ост. «Редакция Волга», рядом 19 парковок</div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">🕒</span>
+          <div><strong>Ежедневно: 08:00–20:00</strong> (по предварительной записи)</div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">💳</span>
+          <div><strong>Оплата:</strong> наличный расчёт, перевод с карты</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-secondary" href="https://2gis.ru/astrakhan/firm/70000001104098654" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+        <a class="btn btn-secondary" href="tel:+79050608963">+7 (905) 060-89-63</a>
+      </div>
+    </section>
+
+    <p class="footer-note">Салон красоты Lavanda · Астрахань · Быстрая мобильная визитка</p>
+  </main>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="sticky-info">
+        <strong id="selectedSummary">Массаж (оздоровительный / релакс / LPG)</strong>
+        <span id="selectedDesc">ул. Кирова, 36, оф. 212 · Уточнить цену в WA</span>
+      </div>
+      <a id="waStickyBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener">Записаться</a>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <p class="lightbox-cap" id="lightboxCap"></p>
+    </div>
+  </div>
+
+  <script>
+    const PHONE_RAW = "79050608963";
+
+    const catalog = {
+      spa: [
+        { name: "Массаж (оздоровительный, релакс, лимфодренаж)", desc: "Ручной, аппаратный, медовый, антицеллюлитный, LPG и мануальный терапевт" },
+        { name: "Кедровая фитобочка на травах + ИК-сауна", desc: "Глубокое расслабление и тонус" },
+        { name: "SPA-программы и SPA для двоих", desc: "Обёртывания, стоунтерапия, SPA для головы" },
+        { name: "Коррекция фигуры (курс)", desc: "Индивидуальные программы с мастерами студии" }
+      ],
+      nails: [
+        { name: "Женский и мужской маникюр / гель-лак", desc: "Аппаратный маникюр, наращивание гелем, детский маникюр" },
+        { name: "Женский и мужской педикюр", desc: "Полная и деликатная обработка" },
+        { name: "Брови и ресницы", desc: "Архитектура и ламинирование бровей и ресниц, наращивание ресниц" }
+      ],
+      cosmo: [
+        { name: "Косметология и чистка лица", desc: "Аппаратная косметология, пилинги, массаж лица" },
+        { name: "Эпиляция", desc: "Деликатные процедуры ухода за кожей" }
+      ]
+    };
+
+    let currentCat = "spa";
+    let selectedService = catalog.spa[0];
+
+    const listEl = document.getElementById("serviceList");
+    const summaryEl = document.getElementById("selectedSummary");
+    const descEl = document.getElementById("selectedDesc");
+    const waStickyBtn = document.getElementById("waStickyBtn");
+    const waHeroBtn = document.getElementById("waHeroBtn");
+
+    function updateLinks() {
+      summaryEl.textContent = selectedService.name;
+      descEl.textContent = "ул. Кирова, 36, оф. 212 · Запись в WhatsApp";
+      const msg = `Здравствуйте! Хочу узнать стоимость и свободные окошки в салоне Lavanda на услугу: «${selectedService.name}».`;
+      const url = `https://wa.me/${PHONE_RAW}?text=${encodeURIComponent(msg)}`;
+      waStickyBtn.href = url;
+      waHeroBtn.href = url;
+    }
+
+    function renderServices() {
+      listEl.innerHTML = "";
+      catalog[currentCat].forEach((item) => {
+        const isSelected = item.name === selectedService.name;
+        const card = document.createElement("div");
+        card.className = "service-item" + (isSelected ? " selected" : "");
+        card.innerHTML = `
+          <div>
+            <div class="service-name">${item.name}</div>
+            <div class="service-desc">${item.desc}</div>
+          </div>
+          <div class="service-pick">${isSelected ? "Выбрано ✓" : "Выбрать"}</div>
+        `;
+        card.addEventListener("click", () => {
+          selectedService = item;
+          renderServices();
+          updateLinks();
+        });
+        listEl.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        renderServices();
+      });
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCap = document.getElementById("lightboxCap");
+
+    document.querySelectorAll(".work-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const img = card.querySelector("img");
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCap.textContent = card.dataset.cap || "";
+        lightbox.classList.add("open");
+      });
+    });
+    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+
+    renderServices();
+    updateLinks();
+  </script>
+</body>
+</html>
