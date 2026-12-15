@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Niki nail time — Маникюр, наращивание и педикюр в Астрахани</title>
+  <style>
+    :root {
+      --bg: #f8f6f3;
+      --surface: #ffffff;
+      --surface-soft: #f0ece6;
+      --text: #1c1917;
+      --muted: #6b645e;
+      --accent: #2c2623;
+      --accent-warm: #a4684d;
+      --border: #e6dfd7;
+      --star: #d9822b;
+      --ok: #2f7d5b;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(28, 25, 23, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 92px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 24px 20px 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #f4efe9 100%);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ece5dc;
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+
+    .avatar-img {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+      box-shadow: 0 8px 20px rgba(28, 25, 23, 0.14);
+      display: block;
+    }
+
+    h1 {
+      font-size: 25px;
+      line-height: 1.2;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .meta-pill {
+      font-size: 12px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-warm {
+      background: var(--accent-warm);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 8px 6px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .price-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .price-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fdfcfb;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .price-item.selected {
+      border-color: var(--accent-warm);
+      background: #faf3ef;
+    }
+
+    .price-name {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .price-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .price-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .price-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent-warm);
+    }
+
+    .price-pick {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .work-card {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .work-img {
+      width: 100%;
+      height: 152px;
+      object-fit: cover;
+      display: block;
+      background: var(--surface-soft);
+    }
+
+    .work-caption {
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-card {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fdfcfb;
+    }
+
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .review-author {
+      font-weight: 600;
+    }
+
+    .review-stars {
+      color: var(--star);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .review-text {
+      font-size: 13px;
+      color: #3a3430;
+    }
+
+    .review-date {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .info-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .info-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .info-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(248, 246, 243, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      z-index: 20;
+    }
+
+    .sticky-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sticky-info {
+      font-size: 12px;
+      color: var(--muted);
+      min-width: 0;
+    }
+
+    .sticky-info strong {
+      display: block;
+      color: var(--text);
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 13, 12, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 14px;
+    }
+
+    .lightbox-cap {
+      color: #f3efea;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card hero">
+      <div class="badge"><span class="badge-dot"></span>Вт–Сб · 10:00–21:00 по записи</div>
+      <img class="avatar-img" src="img/cabinet.jpg" alt="Студия Niki nail time в Астрахани" />
+      <h1>Niki nail time</h1>
+      <p class="subtitle">Студия ногтевого сервиса Никиты в Астрахани: маникюр, наращивание и smart-педикюр</p>
+
+      <div class="meta-row">
+        <span class="meta-pill">📍 БЦ «Глобал», каб. 410</span>
+        <span class="meta-pill">★ 5.0 (16 оценок в 2ГИС)</span>
+        <span class="meta-pill">💳 Наличные / перевод</span>
+      </div>
+
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://t.me/+79371266507" target="_blank" rel="noopener">Telegram</a>
+        <a id="waHeroBtn" class="btn btn-warm" href="https://wa.me/79371266507" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </section>
+
+    <section class="card" id="prices">
+      <div class="section-head">
+        <h2>Прайс и пакеты</h2>
+        <span class="hint">Нажмите для выбора</span>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-cat="manicure">Маникюр</button>
+        <button class="tab-btn" data-cat="extension">Наращивание</button>
+        <button class="tab-btn" data-cat="pedicure">Педикюр</button>
+      </div>
+
+      <div id="priceList" class="price-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Работы и кабинет</h2>
+        <span class="hint">Нажмите на фото</span>
+      </div>
+      <div class="gallery-grid">
+        <div class="work-card" data-cap="Классический глянцевый френч на мягкий квадрат">
+          <img class="work-img" src="img/work-3.jpg" alt="Классический френч Niki nail time" loading="lazy" />
+          <div class="work-caption">Классический френч</div>
+        </div>
+        <div class="work-card" data-cap="Молочная база + графика и стемпинг «Дракон»">
+          <img class="work-img" src="img/work-4.jpg" alt="Дизайн Дракон Niki nail time" loading="lazy" />
+          <div class="work-caption">Графика и стемпинг</div>
+        </div>
+        <div class="work-card" data-cap="Матовый яркий квадрат и авторская роспись">
+          <img class="work-img" src="img/work-1.jpg" alt="Яркий маникюр с росписью" loading="lazy" />
+          <div class="work-caption">Сложный дизайн</div>
+        </div>
+        <div class="work-card" data-cap="Натуральный нюд на короткие ногти + мини-акцент">
+          <img class="work-img" src="img/work-2.jpg" alt="Нюдовый маникюр" loading="lazy" />
+          <div class="work-caption">Нюд + мини-акцент</div>
+        </div>
+        <div class="work-card" data-cap="Абстрактный чёрно-белый френч на прозрачной базе">
+          <img class="work-img" src="img/work-5.jpg" alt="Минимализм френч" loading="lazy" />
+          <div class="work-caption">Минимализм френч</div>
+        </div>
+        <div class="work-card" data-cap="Тёмный маникюр и геометрия">
+          <img class="work-img" src="img/work-6.jpg" alt="Геометрия на ногтях" loading="lazy" />
+          <div class="work-caption">Геометрия</div>
+        </div>
+        <div class="work-card" data-cap="Матовый неон + леопардовый акцент">
+          <img class="work-img" src="img/work-7.jpg" alt="Матовый неон" loading="lazy" />
+          <div class="work-caption">Матовый неон</div>
+        </div>
+        <div class="work-card" data-cap="Уютный кабинет 410 в БЦ «Глобал», светлое окно и удобное кресло">
+          <img class="work-img" src="img/cabinet.jpg" alt="Кабинет Niki nail time" loading="lazy" />
+          <div class="work-caption">Кабинет в БЦ «Глобал»</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Отзывы клиентов (2ГИС)</h2>
+        <span class="hint">Рейтинг 5.0 ★</span>
+      </div>
+      <div class="reviews-list">
+        <div class="review-card">
+          <div class="review-top">
+            <span class="review-author">Анна Кормеева</span>
+            <span class="review-stars">★★★★★</span>
+          </div>
+          <p class="review-text">Супер мастер и супер человек! Подберёт удобное время, даже когда всё занято, филигранно делает ногти и всегда поддержит беседу. Хожу уже больше 3 лет.</p>
+          <div class="review-date">2ГИС · 20 октября 2024</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <span class="review-author">Альмира Нурашева</span>
+            <span class="review-stars">★★★★★</span>
+          </div>
+          <p class="review-text">Никита — самый лучший мастер в Астрахани! Всегда аккуратно, качественно, красиво, стерильно! Индивидуальный подход к каждому гостю студии.</p>
+          <div class="review-date">2ГИС · 15 января 2024</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <span class="review-author">Ирина Мороз</span>
+            <span class="review-stars">★★★★★</span>
+          </div>
+          <p class="review-text">Удобный график работы, стерильный инструмент, качественная работа. Мастер — профессионал, знает о маникюре всё. Результат всегда идеальный.</p>
+          <div class="review-date">2ГИС · 27 октября 2023</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Адрес и контакты</h2>
+      </div>
+      <div class="info-rows">
+        <div class="info-row">
+          <span class="info-icon">📍</span>
+          <div><strong>ул. Николая Островского, 124</strong><br />БЦ «Глобал», 4 этаж, кабинет 410 (ориентир — ост. «Медколледж», рядом парковка)</div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">🕒</span>
+          <div><strong>Вт–Сб: 10:00–21:00</strong> · Пн, Вс — выходной (по предварительной записи)</div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">📞</span>
+          <div><strong>+7 (937) 126-65-07</strong> · мужской и женский маникюр/педикюр, гель, акрил</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-secondary" href="https://2gis.ru/astrakhan/firm/70000001080313766" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+        <a class="btn btn-secondary" href="tel:+79371266507">Позвонить</a>
+      </div>
+    </section>
+
+    <p class="footer-note">Niki nail time · Астрахань · Быстрая мобильная визитка</p>
+  </main>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="sticky-info">
+        <strong id="selectedSummary">Пакет S — 1 400 ₽</strong>
+        <span id="selectedDesc">Выбрано для записи в WhatsApp</span>
+      </div>
+      <a id="waStickyBtn" class="btn btn-warm" href="#" target="_blank" rel="noopener">Записаться</a>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <p class="lightbox-cap" id="lightboxCap"></p>
+    </div>
+  </div>
+
+  <script>
+    const PHONE_RAW = "79371266507";
+
+    const catalog = {
+      manicure: [
+        {
+          name: "Пакет S",
+          desc: "Снятие, маникюр, выравнивание гелем, однотон / лёгкий дизайн, массаж рук",
+          price: "1 400 ₽"
+        },
+        {
+          name: "Пакет M",
+          desc: "Снятие, маникюр, выравнивание / реконструкция 1–3 ногтей, средний дизайн, массаж рук",
+          price: "1 500 ₽"
+        },
+        {
+          name: "Пакет L",
+          desc: "Снятие, маникюр, выравнивание / реконструкция до 5 ногтей, сложный дизайн, массаж рук",
+          price: "1 600 ₽"
+        }
+      ],
+      extension: [
+        {
+          name: "Наращивание / коррекция (длина 1–4)",
+          desc: "Моделирование гелем или акрилом с покрытием",
+          price: "1 600 ₽"
+        },
+        {
+          name: "Наращивание / коррекция (длина 5–9)",
+          desc: "Длинные формы, укрепление и архитектура",
+          price: "1 700–2 100 ₽"
+        }
+      ],
+      pedicure: [
+        {
+          name: "Педикюр · Пакет S",
+          desc: "Обработка пальчиков, массаж ног, увлажняющий крем баттер",
+          price: "1 300 ₽"
+        },
+        {
+          name: "Педикюр · Пакет M",
+          desc: "Обработка пальчиков, покрытие цветом, массаж ног, крем баттер",
+          price: "1 500 ₽"
+        },
+        {
+          name: "Педикюр · Пакет L",
+          desc: "Обработка пальчиков, покрытие цветом, smart-обработка пяточек, массаж, крем баттер",
+          price: "1 700 ₽"
+        }
+      ]
+    };
+
+    let currentCat = "manicure";
+    let selectedService = catalog.manicure[0];
+
+    const priceListEl = document.getElementById("priceList");
+    const summaryEl = document.getElementById("selectedSummary");
+    const descEl = document.getElementById("selectedDesc");
+    const waStickyBtn = document.getElementById("waStickyBtn");
+    const waHeroBtn = document.getElementById("waHeroBtn");
+
+    function updateBookingLinks() {
+      summaryEl.textContent = `${selectedService.name} — ${selectedService.price}`;
+      descEl.textContent = "БЦ «Глобал», каб. 410 · Запись в WhatsApp";
+      const msg = `Здравствуйте, Никита! Хочу записаться в Niki nail time на «${selectedService.name}» (${selectedService.price}). Подскажите, пожалуйста, ближайшие свободные окошки.`;
+      const waUrl = `https://wa.me/${PHONE_RAW}?text=${encodeURIComponent(msg)}`;
+      waStickyBtn.href = waUrl;
+      waHeroBtn.href = waUrl;
+    }
+
+    function renderPrices() {
+      priceListEl.innerHTML = "";
+      catalog[currentCat].forEach((item) => {
+        const isSelected = item.name === selectedService.name;
+        const card = document.createElement("div");
+        card.className = "price-item" + (isSelected ? " selected" : "");
+        card.innerHTML = `
+          <div>
+            <div class="price-name">${item.name}</div>
+            <div class="price-desc">${item.desc}</div>
+          </div>
+          <div class="price-right">
+            <div class="price-val">${item.price}</div>
+            <div class="price-pick">${isSelected ? "Выбрано ✓" : "Выбрать"}</div>
+          </div>
+        `;
+        card.addEventListener("click", () => {
+          selectedService = item;
+          renderPrices();
+          updateBookingLinks();
+        });
+        priceListEl.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        renderPrices();
+      });
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCap = document.getElementById("lightboxCap");
+
+    document.querySelectorAll(".work-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const img = card.querySelector("img");
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCap.textContent = card.dataset.cap || "";
+        lightbox.classList.add("open");
+      });
+    });
+
+    lightbox.addEventListener("click", () => {
+      lightbox.classList.remove("open");
+    });
+
+    renderPrices();
+    updateBookingLinks();
+  </script>
+</body>
+</html>
