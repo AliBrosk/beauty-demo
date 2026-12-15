@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Студия Екатерины Холкиной — Маникюр, педикюр KART и уход в Астрахани</title>
+  <style>
+    :root {
+      --bg: #f9f6f2;
+      --surface: #ffffff;
+      --surface-soft: #f2ebe3;
+      --text: #201b18;
+      --muted: #6c6159;
+      --accent: #7a5c47;
+      --accent-dark: #5f4534;
+      --border: #e7ddd3;
+      --star: #d9822b;
+      --ok: #2f7d5b;
+      --radius: 18px;
+      --shadow: 0 10px 30px rgba(32, 27, 24, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 92px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 24px 20px 22px;
+      background: linear-gradient(180deg, #ffffff 0%, #f5efe8 100%);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ede3d8;
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+
+    .avatar-img {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #fff;
+      box-shadow: 0 8px 20px rgba(122, 92, 71, 0.2);
+      display: block;
+    }
+
+    h1 {
+      font-size: 23px;
+      line-height: 1.22;
+      margin-bottom: 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .meta-pill {
+      font-size: 12px;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 10px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 13px 12px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-sm {
+      padding: 10px 8px;
+      font-size: 12.5px;
+      border-radius: 12px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 8px 4px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    .group-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 12px 0 8px;
+    }
+
+    .group-title:first-child {
+      margin-top: 0;
+    }
+
+    .price-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .price-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fdfcfa;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .price-item.selected {
+      border-color: var(--accent);
+      background: #f8f2ec;
+    }
+
+    .price-name {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .price-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .price-val {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .price-pick {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .work-card {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .work-img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      display: block;
+      background: var(--surface-soft);
+    }
+
+    .work-caption {
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-card {
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fdfcfa;
+    }
+
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    .review-author {
+      font-weight: 600;
+    }
+
+    .review-stars {
+      color: var(--star);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .review-text {
+      font-size: 13px;
+      color: #3a332f;
+    }
+
+    .review-date {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .info-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .info-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .info-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+    }
+
+    .sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(249, 246, 242, 0.95);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      z-index: 20;
+    }
+
+    .sticky-inner {
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sticky-info {
+      font-size: 12px;
+      color: var(--muted);
+      min-width: 0;
+    }
+
+    .sticky-info strong {
+      display: block;
+      color: var(--text);
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 15, 13, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 460px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      border-radius: 14px;
+    }
+
+    .lightbox-cap {
+      color: #f6f1eb;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="card hero">
+      <div class="badge"><span class="badge-dot"></span>Пн–Сб · 10:00–19:00 по записи</div>
+      <img class="avatar-img" src="img/palette.jpg" alt="Ногтевая студия Екатерины Холкиной" />
+      <h1>Ногтевая студия Екатерины Холкиной</h1>
+      <p class="subtitle">Маникюр, препаратный педикюр KART, брови, депиляция и обучение мастеров в Астрахани</p>
+
+      <div class="meta-row">
+        <span class="meta-pill">📍 ул. Кирова, 34а, оф. 206</span>
+        <span class="meta-pill">★ 5.0 (2ГИС)</span>
+        <span class="meta-pill">🧴 Стерилизация по СанПиН</span>
+      </div>
+
+      <div class="btn-row">
+        <a id="tgHeroBtn" class="btn btn-primary" href="https://t.me/nailmasterast" target="_blank" rel="noopener">Записаться в TG</a>
+        <a class="btn btn-secondary" href="http://dkd.su/2216191" target="_blank" rel="noopener">Онлайн-запись</a>
+      </div>
+      <div class="btn-row-3">
+        <a class="btn btn-secondary btn-sm" href="https://wa.me/79061797930" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-secondary btn-sm" href="https://vk.ru/holkina_nails" target="_blank" rel="noopener">VK</a>
+        <a class="btn btn-secondary btn-sm" href="tel:+79061797930">Позвонить</a>
+      </div>
+    </section>
+
+    <section class="card" id="prices">
+      <div class="section-head">
+        <h2>Прайс-лист</h2>
+        <span class="hint">Нажмите для выбора</span>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" data-cat="manicure">Маникюр</button>
+        <button class="tab-btn" data-cat="pedicure">Педикюр</button>
+        <button class="tab-btn" data-cat="extra">Брови / Депил.</button>
+        <button class="tab-btn" data-cat="combo">Комплексы</button>
+      </div>
+
+      <div id="priceList" class="price-list"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Работы и студия</h2>
+        <span class="hint">Нажмите на фото</span>
+      </div>
+      <div class="gallery-grid">
+        <div class="work-card" data-cap="Шоколадный шиммер с гель-лаком — работа студии">
+          <img class="work-img" src="img/work-1.jpg" alt="Маникюр с шиммером" loading="lazy" />
+          <div class="work-caption">Шоколадный шиммер</div>
+        </div>
+        <div class="work-card" data-cap="Эффект «кошачий глаз» в глубоком серо-голубом оттенке">
+          <img class="work-img" src="img/work-2.jpg" alt="Маникюр кошачий глаз" loading="lazy" />
+          <div class="work-caption">Кошачий глаз</div>
+        </div>
+        <div class="work-card" data-cap="Жемчужный молочный нюд на аккуратную длину">
+          <img class="work-img" src="img/work-3.jpg" alt="Жемчужный нюд" loading="lazy" />
+          <div class="work-caption">Жемчужный нюд</div>
+        </div>
+        <div class="work-card" data-cap="Зона стерилизации: сухожар, УЗ-мойка и крафт-пакеты">
+          <img class="work-img" src="img/steril.jpg" alt="Стерилизация инструментов" loading="lazy" />
+          <div class="work-caption">100% стерильность</div>
+        </div>
+        <div class="work-card" data-cap="Большая палитра гель-лаков, баз и топов">
+          <img class="work-img" src="img/palette.jpg" alt="Палитра гель-лаков" loading="lazy" />
+          <div class="work-caption">Палитра оттенков</div>
+        </div>
+        <div class="work-card" data-cap="Профессиональная косметика KART и Gehwol для ухода за ногами и руками">
+          <img class="work-img" src="img/kart.jpg" alt="Косметика KART и Gehwol" loading="lazy" />
+          <div class="work-caption">Уход KART & Gehwol</div>
+        </div>
+        <div class="work-card" data-cap="Профессиональный аппарат и средства для бережной обработки">
+          <img class="work-img" src="img/equip.jpg" alt="Аппарат и материалы" loading="lazy" />
+          <div class="work-caption">Оборудование</div>
+        </div>
+        <div class="work-card" data-cap="Уходовые масла, клинсеры и антисептики для комфортной процедуры">
+          <img class="work-img" src="img/care.jpg" alt="Средства ухода" loading="lazy" />
+          <div class="work-caption">Спа и уход</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Отзывы клиентов (2ГИС)</h2>
+        <span class="hint">Рейтинг 5.0 ★</span>
+      </div>
+      <div class="reviews-list">
+        <div class="review-card">
+          <div class="review-top">
+            <span class="review-author">Юлия Ганам</span>
+            <span class="review-stars">★★★★★</span>
+          </div>
+          <p class="review-text">Отличный мастер, проконсультирует, какая форма и уход вам подходят. Всегда ухожу влюблённая в свои ручки. Екатерина делает очень качественно и красиво.</p>
+          <div class="review-date">2ГИС · 4 декабря 2026</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <span class="review-author">Арина Ариша</span>
+            <span class="review-stars">★★★★★</span>
+          </div>
+          <p class="review-text">Сделали нежный дизайн — получился именно таким, как я хотела. Работа аккуратная, ничего не отслаивается. Теперь хожу только к вам!</p>
+          <div class="review-date">2ГИС · 26 ноября 2026</div>
+        </div>
+        <div class="review-card">
+          <div class="review-top">
+            <span class="review-author">Акмарал Неталиева</span>
+            <span class="review-stars">★★★★★</span>
+          </div>
+          <p class="review-text">Екатерина аккуратная, всё чисто, инструменты стерильные, к гигиене относятся серьёзно. Меня спрашивают: «Где делала?»</p>
+          <div class="review-date">2ГИС · 2 декабря 2026</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Адрес и контакты</h2>
+      </div>
+      <div class="info-rows">
+        <div class="info-row">
+          <span class="info-icon">📍</span>
+          <div><strong>ул. Кирова, 34а, офис 206 (2 этаж)</strong><br />Мкр. Кутум, 1 мин от ост. «Редакция Волга», рядом 17 парковок</div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">🕒</span>
+          <div><strong>Пн–Сб: 10:00–19:00</strong> · Вс — выходной (возможен выезд на дом)</div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">💳</span>
+          <div><strong>Оплата:</strong> наличные, перевод с карты, оплата через банк / приложение</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-secondary" href="https://2gis.ru/astrakhan/firm/70000001119455318" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+        <a class="btn btn-secondary" href="tel:+79061797930">+7 (906) 179-79-30</a>
+      </div>
+    </section>
+
+    <p class="footer-note">Студия Екатерины Холкиной · Астрахань · Быстрая мобильная визитка</p>
+  </main>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div class="sticky-info">
+        <strong id="selectedSummary">Маникюр с гель-лаком — 1 600 ₽</strong>
+        <span id="selectedDesc">ул. Кирова, 34а, оф. 206 · Telegram</span>
+      </div>
+      <a id="tgStickyBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener">Записаться</a>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="" />
+      <p class="lightbox-cap" id="lightboxCap"></p>
+    </div>
+  </div>
+
+  <script>
+    const TG_USERNAME = "nailmasterast";
+
+    const catalog = {
+      manicure: [
+        {
+          group: "Маникюр и покрытие",
+          items: [
+            { name: "Маникюр с гель-лаком", price: "1 600 ₽" },
+            { name: "Укрепление ногтей гелем", price: "2 000 ₽" },
+            { name: "Коррекция ногтей", price: "1 800 ₽" },
+            { name: "Моделирование ногтей", price: "2 500 ₽" },
+            { name: "Маникюр аппаратный без покрытия", price: "1 000 ₽" },
+            { name: "Маникюр обрезной без покрытия", price: "1 300 ₽" },
+            { name: "Френч или втирка", price: "300 ₽" },
+            { name: "Спа-уход для рук", price: "1 000 ₽" }
+          ]
+        }
+      ],
+      pedicure: [
+        {
+          group: "Педикюр и уход KART",
+          items: [
+            { name: "Препаратный педикюр KART", price: "3 000 ₽" },
+            { name: "Педикюр аппаратный с покрытием", price: "2 500 ₽" },
+            { name: "Педикюр аппаратный без покрытия", price: "2 200 ₽" },
+            { name: "Педикюр обрезной с покрытием", price: "2 600 ₽" },
+            { name: "Педикюр обрезной без покрытия", price: "2 300 ₽" },
+            { name: "Обработка пальцев с покрытием", price: "2 000 ₽" },
+            { name: "Мужской педикюр", price: "3 500 ₽" },
+            { name: "Уход для ног", price: "1 000 ₽" }
+          ]
+        }
+      ],
+      extra: [
+        {
+          group: "Брови",
+          items: [
+            { name: "Архитектура бровей", price: "2 000 ₽" },
+            { name: "Коррекция бровей", price: "1 000 ₽" },
+            { name: "Окрашивание бровей хной", price: "1 000 ₽" }
+          ]
+        },
+        {
+          group: "Депиляция",
+          items: [
+            { name: "Бикини", price: "1 500 ₽" },
+            { name: "Ноги полностью / голени / бёдра", price: "1 300 / 700 ₽" },
+            { name: "Руки полностью / до локтя", price: "1 300 / 700 ₽" },
+            { name: "Подмышки", price: "700 ₽" },
+            { name: "Спина / живот", price: "1 500 / 600 ₽" },
+            { name: "Локальные зоны (усы, борода, нос, уши)", price: "400–500 ₽" }
+          ]
+        }
+      ],
+      combo: [
+        {
+          group: "Комплексы",
+          items: [
+            { name: "Комплекс: маникюр + педикюр", price: "3 000 ₽" },
+            { name: "Укрепление ногтей + педикюр с покрытием", price: "4 000 ₽" },
+            { name: "Депиляция: бикини + ноги полностью + подмышки", price: "3 300 ₽" }
+          ]
+        },
+        {
+          group: "Выгодные подписки",
+          items: [
+            { name: "Подписка 3 мес.: коррекция ногтей + педикюр KART", price: "12 000 ₽" },
+            { name: "Подписка на год: коррекция ногтей", price: "28 800 ₽" }
+          ]
+        }
+      ]
+    };
+
+    let currentCat = "manicure";
+    let selectedService = catalog.manicure[0].items[0];
+
+    const priceListEl = document.getElementById("priceList");
+    const summaryEl = document.getElementById("selectedSummary");
+    const descEl = document.getElementById("selectedDesc");
+    const tgStickyBtn = document.getElementById("tgStickyBtn");
+    const tgHeroBtn = document.getElementById("tgHeroBtn");
+
+    function updateBookingLinks() {
+      summaryEl.textContent = `${selectedService.name} — ${selectedService.price}`;
+      descEl.textContent = "ул. Кирова, 34а, оф. 206 · Telegram";
+      const msg = `Здравствуйте, Екатерина! Хочу записаться в студию на «${selectedService.name}» (${selectedService.price}). Подскажите, пожалуйста, ближайшие свободные окошки.`;
+      const tgUrl = `https://t.me/${TG_USERNAME}?text=${encodeURIComponent(msg)}`;
+      tgStickyBtn.href = tgUrl;
+      tgHeroBtn.href = tgUrl;
+    }
+
+    function renderPrices() {
+      priceListEl.innerHTML = "";
+      catalog[currentCat].forEach((group) => {
+        const heading = document.createElement("div");
+        heading.className = "group-title";
+        heading.textContent = group.group;
+        priceListEl.appendChild(heading);
+
+        group.items.forEach((item) => {
+          const isSelected = item.name === selectedService.name;
+          const card = document.createElement("div");
+          card.className = "price-item" + (isSelected ? " selected" : "");
+          card.innerHTML = `
+            <div class="price-name">${item.name}</div>
+            <div class="price-right">
+              <div class="price-val">${item.price}</div>
+              <div class="price-pick">${isSelected ? "Выбрано ✓" : "Выбрать"}</div>
+            </div>
+          `;
+          card.addEventListener("click", () => {
+            selectedService = item;
+            renderPrices();
+            updateBookingLinks();
+          });
+          priceListEl.appendChild(card);
+        });
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        renderPrices();
+      });
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxCap = document.getElementById("lightboxCap");
+
+    document.querySelectorAll(".work-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const img = card.querySelector("img");
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCap.textContent = card.dataset.cap || "";
+        lightbox.classList.add("open");
+      });
+    });
+
+    lightbox.addEventListener("click", () => {
+      lightbox.classList.remove("open");
+    });
+
+    renderPrices();
+    updateBookingLinks();
+  </script>
+</body>
+</html>
