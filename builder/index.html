@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Конструктор мини-сайтов за 2 минуты — Генератор визитки</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #171b22;
+      --panel-2: #1f2530;
+      --text: #f3f4f6;
+      --muted: #98a2b3;
+      --accent: #38bdf8;
+      --border: #2a3140;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    header h1 { font-size: 22px; letter-spacing: -0.02em; }
+    header p { font-size: 13px; color: var(--muted); }
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: #86efac;
+      background: rgba(134, 239, 172, 0.12);
+      border: 1px solid rgba(134, 239, 172, 0.25);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 860px) {
+      .layout { grid-template-columns: 1.05fr 0.95fr; align-items: start; }
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .panel h2 { font-size: 15px; margin-bottom: 12px; color: #e2e8f0; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 10px 11px;
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+    .field textarea { min-height: 112px; resize: vertical; line-height: 1.45; }
+
+    .preset-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .preset-btn {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--accent); }
+
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #082f49; }
+    .btn-sec { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+
+    .phone-frame {
+      background: #0b0d11;
+      border: 6px solid #262c38;
+      border-radius: 34px;
+      padding: 10px;
+      max-width: 390px;
+      margin: 0 auto;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .phone-notch {
+      width: 96px;
+      height: 18px;
+      background: #1b202b;
+      border-radius: 999px;
+      margin: 0 auto 8px;
+    }
+    iframe#preview {
+      width: 100%;
+      height: 620px;
+      border: none;
+      border-radius: 22px;
+      background: #fff;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Конструктор мини-сайтов (1 → много)</h1>
+        <p>Заполни поля — справа сразу готовый сайт. Скачай <code>index.html</code> и отдай клиенту за 2 минуты.</p>
+      </div>
+      <span class="badge">Работает без подписок · 1 файл</span>
+    </header>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Быстрый шаблон ниши</h2>
+        <div class="preset-row">
+          <button class="preset-btn" data-preset="nails">Маникюр</button>
+          <button class="preset-btn" data-preset="split">Сплит-системы</button>
+          <button class="preset-btn" data-preset="tutor">Репетитор</button>
+          <button class="preset-btn" data-preset="auto">Детейлинг / Авто</button>
+        </div>
+
+        <div class="grid-2">
+          <div class="field"><label>Название / Имя мастера</label><input id="fName" value="Студия Лаванда" /></div>
+          <div class="field"><label>Город / район</label><input id="fCity" value="Москва, м. Сокол" /></div>
+        </div>
+
+        <div class="field"><label>Короткий подзаголовок</label><input id="fSub" value="Услуги под ключ с записью без звонков — отвечаем за 5 минут" /></div>
+
+        <div class="grid-2">
+          <div class="field"><label>График работы</label><input id="fHours" value="Ежедневно 10:00–21:00" /></div>
+          <div class="field"><label>Цвет акцента</label><input id="fColor" type="color" value="#7c3aed" style="height:40px;padding:3px;" /></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field"><label>Telegram (без @)</label><input id="fTg" value="your_username" /></div>
+          <div class="field"><label>Телефон / WhatsApp (цифры)</label><input id="fPhone" value="79000000000" /></div>
+        </div>
+
+        <div class="field"><label>Ссылка на VK / Карту (необязательно)</label><input id="fExtra" value="https://vk.com/" /></div>
+
+        <div class="field">
+          <label>Услуги и цены (по одной в строке: Название | Цена | Описание)</label>
+          <textarea id="fPrices">Комплекс S | 1 500 ₽ | Базовая услуга + консультация
+Комплекс M | 2 500 ₽ | Расширенный вариант, 60 минут
+Премиум под ключ | 4 000 ₽ | Полный цикл с гарантией</textarea>
+        </div>
+
+        <div class="field"><label>Преимущества (через точку с запятой)</label><input id="fTrust" value="Гарантия качества; Оплата после работы; Без скрытых доплат" /></div>
+
+        <div class="actions">
+          <button class="btn btn-sec" id="copyHtml">Скопировать код</button>
+          <button class="btn btn-primary" id="downloadHtml">Скачать index.html</button>
+        </div>
+      </section>
+
+      <section class="panel" style="background:#11151d;">
+        <h2 style="text-align:center;">Предпросмотр на телефоне</h2>
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <iframe id="preview" title="Предпросмотр сайта"></iframe>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const presets = {
+      nails: {
+        name: "Анна · Маникюр",
+        city: "Казань, центр",
+        sub: "Аккуратный маникюр с укреплением, носка 3–4 недели",
+        hours: "Вт–Вс 10:00–20:00",
+        color: "#b85d6f",
+        prices: "Снятие + маникюр + гель-лак | 1 600 ₽ | Выравнивание и тонкое покрытие\nУкрепление гелем | 1 900 ₽ | Для тонких ногтей\nНаращивание (длина S/M) | 2 400 ₽ | Верхние формы\nСмарт-педикюр + покрытие | 2 100 ₽ | Гладкие пятки",
+        trust: "Стерилизация по СанПиН; Гарантия 7 дней; Чай и кофе"
+      },
+      split: {
+        name: "Климат Про",
+        city: "Астрахань и область",
+        sub: "Установка, чистка и заправка сплит-систем за 1 выезд",
+        hours: "Ежедневно 08:00–21:00",
+        color: "#0284c7",
+        prices: "Установка (07–09 BTU) | от 6 500 ₽ | Трасса до 3 м включена\nЧистка и ТО | 2 200 ₽ | Мойка + антибактериальная обработка\nЗаправка фреоном | от 2 500 ₽ | С диагностикой давления\nДемонтаж | 2 500 ₽ | С сохранением фреона",
+        trust: "Гарантия на монтаж 2 года; Работаем чисто с пылесосом; Выезд в день обращения"
+      },
+      tutor: {
+        name: "Елена · Английский язык",
+        city: "Онлайн (вся РФ)",
+        sub: "Подготовка к ОГЭ/ЕГЭ и разговорный английский без зубрёжки",
+        hours: "Пн–Сб 09:00–20:00 МСК",
+        color: "#059669",
+        prices: "Пробный урок (30 мин) | Бесплатно | Определим уровень и план\nИндивидуальное занятие (60 мин) | 1 200 ₽ | Все материалы включены\nМини-группа (2–4 чел.) | 700 ₽ | Живая разговорная практика\nИнтенсив к экзамену | 4 500 ₽ | 4 урока + разбор ошибок",
+        trust: "Опыт 6 лет; Понятная домашка в TG; Первые результаты через месяц"
+      },
+      auto: {
+        name: "Gloss Auto",
+        city: "Самара, ул. Победы",
+        sub: "Полировка кузова, химчистка салона и керамика",
+        hours: "Ежедневно 09:00–20:00",
+        color: "#dc2626",
+        prices: "Химчистка салона | от 6 000 ₽ | Глубокая чистка сидений и пола\nПолировка кузова | от 8 500 ₽ | Убираем мелкие царапины\nКерамическое покрытие | от 12 000 ₽ | Защита и глубокий блеск\nЧистка кожи + кондиционер | 3 500 ₽ | Без жирного блеска",
+        trust: "Фотоотчёт в Telegram; Профессиональная химия; Фиксированная цена"
+      }
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function buildSiteHtml() {
+      const name = $("fName").value.trim() || "Моя студия";
+      const city = $("fCity").value.trim();
+      const sub = $("fSub").value.trim();
+      const hours = $("fHours").value.trim();
+      const color = $("fColor").value || "#38bdf8";
+      const tg = $("fTg").value.trim().replace(/^@/, "");
+      const phone = $("fPhone").value.replace(/\D/g, "");
+      const extra = $("fExtra").value.trim();
+      const initials = name.split(/\s+/).map((w) => w[0] || "").join("").slice(0, 2).toUpperCase() || "★";
+
+      const priceItems = $("fPrices").value.split("\n").map((line) => line.trim()).filter(Boolean).map((line) => {
+        const parts = line.split("|").map((p) => p.trim());
+        return { title: parts[0] || "Услуга", price: parts[1] || "По запросу", desc: parts[2] || "" };
+      });
+
+      const trustItems = $("fTrust").value.split(";").map((t) => t.trim()).filter(Boolean);
+      const waLink = phone ? `https://wa.me/${phone}?text=${encodeURIComponent("Здравствуйте! Хочу записаться.")}` : "#";
+      const tgLink = tg ? `https://t.me/${tg}` : "#";
+
+      const pricesJson = JSON.stringify(priceItems);
+      const priceHtml = priceItems.map((it, idx) => `
+        <div class="p-item${idx === 0 ? " sel" : ""}" data-idx="${idx}">
+          <div><div class="p-title">${esc(it.title)}</div>${it.desc ? `<div class="p-desc">${esc(it.desc)}</div>` : ""}</div>
+          <div class="p-price">${esc(it.price)}</div>
+        </div>`).join("");
+
+      const trustHtml = trustItems.map((t) => `<div class="t-row"><span>✓</span><div>${esc(t)}</div></div>`).join("");
+
+      return `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>${esc(name)} — ${esc(city)}</title>
+<style>
+:root{--accent:${color};--bg:#f8f9fb;--card:#fff;--text:#18181b;--muted:#64748b;--border:#e5e7eb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:84px;line-height:1.45}
+.wrap{max-width:460px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:12px;box-shadow:0 8px 24px rgba(0,0,0,.04)}
+.hero{text-align:center}
+.avatar{width:76px;height:76px;border-radius:50%;background:var(--accent);color:#fff;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+h1{font-size:22px;margin-bottom:6px}
+.sub{font-size:13.5px;color:var(--muted);margin-bottom:12px}
+.pills{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.pill{font-size:11.5px;background:#f1f5f9;padding:5px 10px;border-radius:999px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:13.5px;font-weight:700;padding:12px;border-radius:12px}
+.btn-p{background:var(--accent);color:#fff}
+.btn-s{background:#f1f5f9;color:var(--text)}
+h2{font-size:16px;margin-bottom:10px}
+.p-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;cursor:pointer}
+.p-item.sel{border-color:var(--accent);background:#f8fafc}
+.p-title{font-size:13.5px;font-weight:700}
+.p-desc{font-size:11.5px;color:var(--muted);margin-top:2px}
+.p-price{font-size:13.5px;font-weight:800;color:var(--accent);flex-shrink:0}
+.t-row{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-bottom:7px}
+.t-row span{color:var(--accent);font-weight:800}
+.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.95);border-top:1px solid var(--border);padding:10px 14px}
+.bar-in{max-width:460px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bar-info strong{display:block;font-size:13px}
+.bar-info small{font-size:11.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="card hero">
+    <div class="avatar">${esc(initials)}</div>
+    <h1>${esc(name)}</h1>
+    <p class="sub">${esc(sub)}</p>
+    <div class="pills">${city ? `<span class="pill">📍 ${esc(city)}</span>` : ""}${hours ? `<span class="pill">🕒 ${esc(hours)}</span>` : ""}</div>
+    <div class="btns">
+      <a class="btn btn-p" href="${tgLink}" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn btn-s" id="waTop" href="${waLink}" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    ${extra ? `<div style="margin-top:8px"><a class="btn btn-s" style="width:100%" href="${esc(extra)}" target="_blank" rel="noopener">Мы на связи / Отзывы</a></div>` : ""}
+  </section>
+  <section class="card">
+    <h2>Прайс-лист</h2>
+    ${priceHtml}
+  </section>
+  ${trustItems.length ? `<section class="card"><h2>Почему выбирают нас</h2>${trustHtml}</section>` : ""}
+</main>
+<div class="bar"><div class="bar-in">
+  <div class="bar-info"><strong id="selName">${esc(priceItems[0]?.title || "Услуга")}</strong><small id="selPrice">${esc(priceItems[0]?.price || "")}</small></div>
+  <a class="btn btn-p" id="bookBtn" href="${waLink}" target="_blank" rel="noopener">Записаться</a>
+</div></div>
+<script>
+const data = ${pricesJson};
+const phone = "${phone}";
+const tg = "${tg}";
+document.querySelectorAll(".p-item").forEach(el => {
+  el.addEventListener("click", () => {
+    document.querySelectorAll(".p-item").forEach(x => x.classList.remove("sel"));
+    el.classList.add("sel");
+    const it = data[Number(el.dataset.idx)];
+    document.getElementById("selName").textContent = it.title;
+    document.getElementById("selPrice").textContent = it.price;
+    const msg = "Здравствуйте! Интересует услуга: " + it.title + " (" + it.price + ").";
+    const url = phone ? "https://wa.me/" + phone + "?text=" + encodeURIComponent(msg) : (tg ? "https://t.me/" + tg + "?text=" + encodeURIComponent(msg) : "#");
+    document.getElementById("bookBtn").href = url;
+    document.getElementById("waTop").href = url;
+  });
+});
+<\/script>
+</body>
+</html>`;
+    }
+
+    function updatePreview() {
+      $("preview").srcdoc = buildSiteHtml();
+    }
+
+    ["fName", "fCity", "fSub", "fHours", "fColor", "fTg", "fPhone", "fExtra", "fPrices", "fTrust"].forEach((id) => {
+      $(id).addEventListener("input", updatePreview);
+    });
+
+    document.querySelectorAll(".preset-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        const p = presets[b.dataset.preset];
+        $("fName").value = p.name;
+        $("fCity").value = p.city;
+        $("fSub").value = p.sub;
+        $("fHours").value = p.hours;
+        $("fColor").value = p.color;
+        $("fPrices").value = p.prices;
+        $("fTrust").value = p.trust;
+        updatePreview();
+      });
+    });
+
+    $("downloadHtml").addEventListener("click", () => {
+      const html = buildSiteHtml();
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8;" }));
+      a.download = "index.html";
+      a.click();
+    });
+
+    $("copyHtml").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildSiteHtml());
+        $("copyHtml").textContent = "Скопировано ✓";
+        setTimeout(() => ($("copyHtml").textContent = "Скопировать код"), 1600);
+      } catch {
+        alert("Нажмите «Скачать index.html»");
+      }
+    });
+
+    updatePreview();
+  </script>
+</body>
+</html>
