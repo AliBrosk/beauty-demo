@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Портфолио — Сайты, калькуляторы, Telegram Mini Apps и таблицы</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --surface: #171a21;
+      --surface-2: #1f242e;
+      --text: #f3f4f6;
+      --muted: #9aa3b2;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --border: #2a303c;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 16px 40px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 680px; margin: 0 auto; }
+
+    .hero {
+      padding: 26px 22px;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.16), transparent 45%), var(--surface);
+      margin-bottom: 18px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 26px; line-height: 1.2; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .hero p { color: var(--muted); font-size: 14.5px; }
+
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 22px 0 10px;
+      font-weight: 700;
+    }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 600px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--accent);
+    }
+    .pill-purple { color: var(--accent-2); }
+    .price { font-size: 13.5px; font-weight: 700; color: #86efac; }
+
+    .card h2 { font-size: 17px; margin-bottom: 5px; }
+    .card p { font-size: 13.5px; color: var(--muted); flex: 1; }
+    .open-link { margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--accent); }
+
+    .price-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .pbox {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .pbox strong { display: block; font-size: 14px; }
+    .pbox span { display: block; font-size: 18px; font-weight: 800; color: #86efac; margin-top: 2px; }
+    .pbox small { color: var(--muted); font-size: 12px; }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="tag">Портфолио · Без абонентской платы</div>
+      <h1>Делаю быстрые сайты, калькуляторы цены и Telegram Mini Apps</h1>
+      <p>Мобильные инструменты для малого бизнеса и мастеров: открываются мгновенно, работают без платных конструкторов, готовы за 1 день.</p>
+    </section>
+
+    <div class="section-title">Инструменты для заявок и бизнеса (свежие форматы)</div>
+    <div class="grid">
+      <a class="card" href="../calc-split/">
+        <div class="card-top">
+          <span class="pill">Калькулятор услуг</span>
+          <span class="price">от 1 500 ₽</span>
+        </div>
+        <h2>Калькулятор сплит-систем (Астрахань)</h2>
+        <p>Выбор услуги, мощности BTU, длины трассы, доп. работ и автоскидки за объём. Собирает готовую смету и отправляет заявку в WhatsApp.</p>
+        <span class="open-link">Открыть живое демо →</span>
+      </a>
+
+      <a class="card" href="../miniapp-demo/">
+        <div class="card-top">
+          <span class="pill pill-purple">Telegram Mini App</span>
+          <span class="price">от 2 000 ₽</span>
+        </div>
+        <h2>Букет 30 — магазин-каталог внутри Telegram</h2>
+        <p>Категории, живая корзина, подсчёт суммы и оформление заказа. Работает прямо внутри Telegram-бота через WebApp API.</p>
+        <span class="open-link">Открыть живое демо →</span>
+      </a>
+
+      <a class="card" href="../wb-calc/">
+        <div class="card-top">
+          <span class="pill">Селлерам WB / Ozon</span>
+          <span class="price">от 1 000 ₽</span>
+        </div>
+        <h2>Калькулятор юнит-экономики WB / Ozon</h2>
+        <p>Расчёт чистой прибыли, маржи, ROI, точки безубыточности с учётом выкупа и ДРР, плюс экспорт готового отчёта в Excel (CSV).</p>
+        <span class="open-link">Открыть живое демо →</span>
+      </a>
+    </div>
+
+    <div class="section-title">Готовые примеры сайтов-визиток (Астрахань)</div>
+    <div class="grid grid-2">
+      <a class="card" href="../niki/">
+        <div class="card-top"><span class="pill">Ногтевой сервис</span><span class="price">1 000 ₽</span></div>
+        <h2>Niki nail time</h2>
+        <p>Пакеты S/M/L, 8 реальных фото с увеличением, отзывы 2ГИС, запись в WA и TG.</p>
+        <span class="open-link">Открыть →</span>
+      </a>
+
+      <a class="card" href="../beauty-pro/">
+        <div class="card-top"><span class="pill">Кабинет красоты</span><span class="price">1 000 ₽</span></div>
+        <h2>Beauty Pro</h2>
+        <p>Полный прайс по 4 вкладкам (ногти, педикюр, ресницы, депиляция), 8 фото, отзывы.</p>
+        <span class="open-link">Открыть →</span>
+      </a>
+
+      <a class="card" href="../holkina/">
+        <div class="card-top"><span class="pill">Студия красоты</span><span class="price">1 000 ₽</span></div>
+        <h2>Студия Екатерины Холкиной</h2>
+        <p>37 позиций, KART-педикюр, комплексы и подписки, ссылки на Dikidi, TG, WA и VK.</p>
+        <span class="open-link">Открыть →</span>
+      </a>
+
+      <a class="card" href="../lavanda/">
+        <div class="card-top"><span class="pill">SPA и массаж</span><span class="price">1 000 ₽</span></div>
+        <h2>Lavanda</h2>
+        <p>Направления массажа, кедровая фитобочка, интерьер салона и отзывы гостей.</p>
+        <span class="open-link">Открыть →</span>
+      </a>
+
+      <a class="card" href="../konffetka/">
+        <div class="card-top"><span class="pill">Салон красоты</span><span class="price">1 000 ₽</span></div>
+        <h2>Konffetka</h2>
+        <p>Парикмахерская, ногти и брови, галерея работ, быстрая запись в WA и TG.</p>
+        <span class="open-link">Открыть →</span>
+      </a>
+    </div>
+
+    <div class="section-title">Стоимость под ключ</div>
+    <div class="price-strip">
+      <div class="pbox"><strong>Мини-сайт / прайс</strong><span>1 000 ₽</span><small>Без ежемесячной платы</small></div>
+      <div class="pbox"><strong>Калькулятор цены</strong><span>1 500–2 500 ₽</span><small>Заявки сразу в WA / TG</small></div>
+      <div class="pbox"><strong>Telegram Mini App</strong><span>2 000–3 500 ₽</span><small>Каталог + корзина в боте</small></div>
+      <div class="pbox"><strong>Таблица / скрипт WB</strong><span>800–2 000 ₽</span><small>Расчёты и выгрузки CSV/Excel</small></div>
+    </div>
+
+    <p class="footer">Оплата после просмотра готового результата · Быстрые правки в тот же день</p>
+  </main>
+</body>
+</html>

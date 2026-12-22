@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Калькулятор сплит-систем — Астрахань | Демо-инструмент</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --border: #e2e8f0;
+      --ok: #16a34a;
+      --radius: 18px;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 108px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 520px; margin: 0 auto; padding: 16px; }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 { font-size: 22px; line-height: 1.22; margin-bottom: 6px; letter-spacing: -0.02em; }
+    .hero p { font-size: 13.5px; color: #dbeafe; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .label {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .label span { font-weight: 600; color: var(--accent-dark); }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .chip {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 12px;
+      padding: 11px 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chip strong { display: block; font-size: 13px; color: var(--text); }
+    .chip small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .chip.active {
+      border-color: var(--accent);
+      background: #e0f2fe;
+    }
+    .chip.active strong { color: var(--accent-dark); }
+
+    .btu-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .btu-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 10px;
+      padding: 10px 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btu-btn.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      margin-top: 4px;
+    }
+    .range-hints {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .checks { display: flex; flex-direction: column; gap: 8px; }
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-soft);
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .check-left { display: flex; align-items: center; gap: 10px; }
+    .check-row input { width: 17px; height: 17px; accent-color: var(--accent); }
+    .check-price { font-weight: 700; color: var(--accent-dark); flex-shrink: 0; font-size: 12.5px; }
+
+    .breakdown { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+    .bk-line { display: flex; justify-content: space-between; color: #334155; }
+    .bk-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      margin-top: 6px;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .bk-total span:last-child { color: var(--accent-dark); font-size: 20px; }
+
+    .input-text {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+      background: var(--surface-soft);
+      margin-top: 8px;
+    }
+
+    .sticky {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      z-index: 20;
+    }
+    .sticky-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .total-box small { display: block; font-size: 11.5px; color: var(--muted); }
+    .total-box strong { font-size: 20px; color: var(--text); letter-spacing: -0.02em; }
+
+    .btn-row { display: flex; gap: 8px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-secondary { background: var(--surface-soft); color: var(--text); border: 1px solid var(--border); }
+
+    .note { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+    .demo-banner {
+      font-size: 12px;
+      background: #fef9c3;
+      color: #854d0e;
+      border: 1px solid #fde047;
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="demo-banner">
+      <strong>Демо-калькулятор для мастеров:</strong> цены и контакты настраиваются под любую компанию (сплит-системы, потолки, клининг, ремонт окон) за 10 минут.
+    </div>
+
+    <section class="hero">
+      <div class="badge">Астрахань · Расчёт за 30 секунд</div>
+      <h1>Калькулятор стоимости сплит-системы</h1>
+      <p>Узнайте ориентировочную цену монтажа, чистки или заправки без звонка и отправьте готовую смету мастеру</p>
+    </section>
+
+    <section class="card">
+      <div class="label">1. Что нужно сделать?</div>
+      <div class="service-grid" id="serviceGrid">
+        <button class="chip active" data-service="install">
+          <strong>Установка (монтаж)</strong>
+          <small>Стандарт под ключ</small>
+        </button>
+        <button class="chip" data-service="clean">
+          <strong>Чистка и ТО</strong>
+          <small>Парогенератор / мойка</small>
+        </button>
+        <button class="chip" data-service="freon">
+          <strong>Заправка фреоном</strong>
+          <small>Диагностика + дозаправка</small>
+        </button>
+        <button class="chip" data-service="dismantle">
+          <strong>Демонтаж</strong>
+          <small>С сохранением фреона</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="label">2. Мощность сплит-системы <span id="btuHint">до 25 м²</span></div>
+      <div class="btu-row" id="btuRow">
+        <button class="btu-btn active" data-btu="7">07</button>
+        <button class="btu-btn" data-btu="9">09</button>
+        <button class="btu-btn" data-btu="12">12</button>
+        <button class="btu-btn" data-btu="18">18</button>
+        <button class="btu-btn" data-btu="24">24</button>
+      </div>
+    </section>
+
+    <section class="card" id="routeCard">
+      <div class="label">3. Длина трассы <span id="routeVal">3 м (входит в базу)</span></div>
+      <input type="range" id="routeRange" min="1" max="15" value="3" />
+      <div class="range-hints">
+        <span>1 м</span>
+        <span>3 м стандарт</span>
+        <span>15 м</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="label">4. Количество блоков и доп. работы <span id="qtyVal">1 шт.</span></div>
+      <input type="range" id="qtyRange" min="1" max="5" value="1" />
+      <div class="range-hints" style="margin-bottom: 12px;">
+        <span>1 шт.</span>
+        <span>3 шт. (скидка 5%)</span>
+        <span>5 шт. (скидка 10%)</span>
+      </div>
+
+      <div class="checks" id="extrasWrap">
+        <label class="check-row">
+          <span class="check-left"><input type="checkbox" data-extra="brackets" data-price="1200" /> Кронштейны для внешнего блока</span>
+          <span class="check-price">+1 200 ₽</span>
+        </label>
+        <label class="check-row">
+          <span class="check-left"><input type="checkbox" data-extra="visor" data-price="2500" /> Защитный козырёк</span>
+          <span class="check-price">+2 500 ₽</span>
+        </label>
+        <label class="check-row">
+          <span class="check-left"><input type="checkbox" data-extra="antibac" data-price="800" /> Антибактериальная обработка</span>
+          <span class="check-price">+800 ₽</span>
+        </label>
+        <label class="check-row">
+          <span class="check-left"><input type="checkbox" data-extra="suburb" data-price="700" /> Выезд за город / пригород</span>
+          <span class="check-price">+700 ₽</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="label">Предварительная смета</div>
+      <div class="breakdown" id="breakdown"></div>
+      <input type="text" id="addressInput" class="input-text" placeholder="Район / улица (необязательно, например: Советский, Татищева)" />
+      <p class="note">Окончательная цена фиксируется мастером до начала работ</p>
+    </section>
+  </main>
+
+  <div class="sticky">
+    <div class="sticky-inner">
+      <div class="total-box">
+        <small>Итого примерно</small>
+        <strong id="totalOut">6 500 ₽</strong>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="copyBtn" type="button">Копия</button>
+        <a class="btn btn-primary" id="sendWaBtn" href="#" target="_blank" rel="noopener">Заявка в WA</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MASTER_PHONE = "79000000000"; // заменяется на телефон заказчика
+
+    const serviceBase = {
+      install: { name: "Установка сплит-системы", prices: { 7: 6500, 9: 7000, 12: 8000, 18: 10500, 24: 13000 }, showRoute: true },
+      clean: { name: "Чистка и ТО сплит-системы", prices: { 7: 2000, 9: 2200, 12: 2500, 18: 3200, 24: 3800 }, showRoute: false },
+      freon: { name: "Заправка фреоном", prices: { 7: 2500, 9: 2700, 12: 3200, 18: 4000, 24: 4800 }, showRoute: false },
+      dismantle: { name: "Демонтаж с сохранением фреона", prices: { 7: 2500, 9: 2800, 12: 3200, 18: 4200, 24: 5000 }, showRoute: false }
+    };
+
+    const btuLabels = {
+      7: "до 25 м²",
+      9: "до 30 м²",
+      12: "до 40 м²",
+      18: "до 55 м²",
+      24: "до 75 м²"
+    };
+
+    let state = { service: "install", btu: 7, route: 3, qty: 1 };
+
+    const routeCard = document.getElementById("routeCard");
+    const routeRange = document.getElementById("routeRange");
+    const routeVal = document.getElementById("routeVal");
+    const qtyRange = document.getElementById("qtyRange");
+    const qtyVal = document.getElementById("qtyVal");
+    const btuHint = document.getElementById("btuHint");
+    const breakdownEl = document.getElementById("breakdown");
+    const totalOut = document.getElementById("totalOut");
+    const addressInput = document.getElementById("addressInput");
+    const sendWaBtn = document.getElementById("sendWaBtn");
+    const copyBtn = document.getElementById("copyBtn");
+
+    const fmt = (n) => Math.round(n).toLocaleString("ru-RU") + " ₽";
+
+    function getSummaryText() {
+      const s = serviceBase[state.service];
+      const lines = [];
+      let base = s.prices[state.btu];
+      lines.push({ label: `${s.name} (${String(state.btu).padStart(2, "0")} BTU × ${state.qty})`, val: base * state.qty });
+
+      let extraRoute = 0;
+      if (s.showRoute && state.route > 3) {
+        const meterPrice = state.btu >= 18 ? 1600 : 1200;
+        extraRoute = (state.route - 3) * meterPrice * state.qty;
+        lines.push({ label: `Доп. трасса (${state.route - 3} м × ${meterPrice} ₽ × ${state.qty})`, val: extraRoute });
+      }
+
+      let extrasTotal = 0;
+      const extraNames = [];
+      document.querySelectorAll('#extrasWrap input:checked').forEach((chk) => {
+        const p = Number(chk.dataset.price);
+        const text = chk.closest(".check-row").querySelector(".check-left").innerText.trim();
+        const isOneTime = chk.dataset.extra === "suburb";
+        const sum = isOneTime ? p : p * state.qty;
+        extrasTotal += sum;
+        extraNames.push(text);
+        lines.push({ label: isOneTime ? text : `${text} × ${state.qty}`, val: sum });
+      });
+
+      const subtotal = base * state.qty + extraRoute + extrasTotal;
+      let discountPct = state.qty >= 5 ? 10 : state.qty >= 3 ? 5 : 0;
+      const discount = Math.round(subtotal * discountPct / 100);
+      if (discount > 0) lines.push({ label: `Скидка за объём (-${discountPct}%)`, val: -discount });
+
+      const total = subtotal - discount;
+
+      breakdownEl.innerHTML = lines.map((l) =>
+        `<div class="bk-line"><span>${l.label}</span><span>${l.val < 0 ? "−" + fmt(-l.val) : fmt(l.val)}</span></div>`
+      ).join("") + `<div class="bk-total"><span>Итого ориентир</span><span>${fmt(total)}</span></div>`;
+
+      totalOut.textContent = fmt(total);
+
+      const addr = addressInput.value.trim();
+      const msgLines = [
+        `Здравствуйте! Посчитал в калькуляторе:`,
+        `• Услуга: ${s.name}`,
+        `• Мощность: ${String(state.btu).padStart(2, "0")} BTU (${btuLabels[state.btu]})`,
+        `• Количество: ${state.qty} шт.`
+      ];
+      if (s.showRoute) msgLines.push(`• Длина трассы: ${state.route} м`);
+      if (extraNames.length) msgLines.push(`• Дополнительно: ${extraNames.join(", ")}`);
+      if (addr) msgLines.push(`• Адрес / район: ${addr}`);
+      msgLines.push(`• Расчётная сумма: ${fmt(total)}`);
+      msgLines.push(`Подскажите, когда можете приехать?`);
+
+      const msg = msgLines.join("\n");
+      sendWaBtn.href = `https://wa.me/${MASTER_PHONE}?text=${encodeURIComponent(msg)}`;
+      return msg;
+    }
+
+    document.querySelectorAll("#serviceGrid .chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#serviceGrid .chip").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.service = btn.dataset.service;
+        routeCard.style.display = serviceBase[state.service].showRoute ? "block" : "none";
+        getSummaryText();
+      });
+    });
+
+    document.querySelectorAll("#btuRow .btu-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#btuRow .btu-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.btu = Number(btn.dataset.btu);
+        btuHint.textContent = btuLabels[state.btu];
+        getSummaryText();
+      });
+    });
+
+    routeRange.addEventListener("input", () => {
+      state.route = Number(routeRange.value);
+      routeVal.textContent = state.route <= 3 ? `${state.route} м (входит в базу)` : `${state.route} м (+${state.route - 3} м доп.)`;
+      getSummaryText();
+    });
+
+    qtyRange.addEventListener("input", () => {
+      state.qty = Number(qtyRange.value);
+      qtyVal.textContent = `${state.qty} шт.`;
+      getSummaryText();
+    });
+
+    document.querySelectorAll('#extrasWrap input').forEach((chk) => chk.addEventListener("change", getSummaryText));
+    addressInput.addEventListener("input", getSummaryText);
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(getSummaryText());
+        copyBtn.textContent = "Скопировано ✓";
+        setTimeout(() => (copyBtn.textContent = "Копия"), 1600);
+      } catch {
+        alert("Скопируйте заявку вручную после нажатия на кнопку WhatsApp");
+      }
+    });
+
+    getSummaryText();
+  </script>
+</body>
+</html>

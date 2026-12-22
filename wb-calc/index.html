@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Калькулятор прибыли WB / Ozon — Юнит-экономика</title>
+  <style>
+    :root {
+      --bg: #f4f2f8;
+      --card: #ffffff;
+      --soft: #f8f6fb;
+      --text: #1c1626;
+      --muted: #6c627d;
+      --accent: #7c3aed;
+      --accent-dark: #5b21b6;
+      --border: #e5dff0;
+      --good: #15803d;
+      --bad: #b91c1c;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 520px; margin: 0 auto; }
+    .hero {
+      background: linear-gradient(135deg, #2e1065, #7c3aed);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 12px;
+    }
+    .hero h1 { font-size: 21px; margin-bottom: 4px; }
+    .hero p { font-size: 13px; color: #ede9fe; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .mp-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--soft);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .mp-btn {
+      border: none;
+      background: transparent;
+      padding: 9px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .mp-btn.active { background: var(--card); color: var(--accent-dark); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+
+    .fields {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .field input, .field select {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--soft);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .kpi {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .kpi small { display: block; font-size: 11.5px; color: var(--muted); }
+    .kpi strong { display: block; font-size: 19px; margin-top: 2px; }
+    .kpi.good strong { color: var(--good); }
+    .kpi.bad strong { color: var(--bad); }
+
+    .details { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+    .det-row { display: flex; justify-content: space-between; }
+
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-sec { background: var(--soft); border: 1px solid var(--border); color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Юнит-экономика WB / Ozon</h1>
+      <p>Быстрый расчёт чистой прибыли, маржи, ROI и цены безубыточности — с выгрузкой в Excel (CSV)</p>
+    </section>
+
+    <section class="card">
+      <div class="mp-switch">
+        <button class="mp-btn active" data-mp="WB">Wildberries</button>
+        <button class="mp-btn" data-mp="Ozon">Ozon</button>
+      </div>
+
+      <div class="fields">
+        <div class="field"><label>Цена продажи, ₽</label><input type="number" id="price" value="1890" /></div>
+        <div class="field"><label>Закупка + упаковка, ₽</label><input type="number" id="cost" value="580" /></div>
+        <div class="field"><label>Комиссия МП, %</label><input type="number" id="comm" value="23" step="0.5" /></div>
+        <div class="field"><label>Логистика туда, ₽</label><input type="number" id="logi" value="95" /></div>
+        <div class="field"><label>Обратная логистика, ₽</label><input type="number" id="ret" value="50" /></div>
+        <div class="field"><label>Процент выкупа, %</label><input type="number" id="buyout" value="85" /></div>
+        <div class="field"><label>Реклама (ДРР), %</label><input type="number" id="ads" value="10" step="0.5" /></div>
+        <div class="field"><label>Хранение / мес., ₽</label><input type="number" id="storage" value="35" /></div>
+        <div class="field">
+          <label>Налог</label>
+          <select id="tax">
+            <option value="0.04">НПД 4%</option>
+            <option value="0.06" selected>УСН / НПД 6%</option>
+            <option value="0.07">УСН + НДС 7%</option>
+          </select>
+        </div>
+        <div class="field"><label>Партия, шт.</label><input type="number" id="batch" value="100" /></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="kpi-grid">
+        <div class="kpi" id="kpiUnit"><small>Чистая прибыль / 1 шт.</small><strong id="outProfit">0 ₽</strong></div>
+        <div class="kpi"><small>С партии</small><strong id="outBatch">0 ₽</strong></div>
+        <div class="kpi"><small>Маржинальность</small><strong id="outMargin">0%</strong></div>
+        <div class="kpi"><small>ROI на закупку</small><strong id="outRoi">0%</strong></div>
+      </div>
+
+      <div class="details" id="details"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-sec" id="copyBtn">Скопировать расчёт</button>
+        <button class="btn btn-primary" id="csvBtn">Скачать CSV (Excel)</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let mp = "WB";
+    const els = ["price", "cost", "comm", "logi", "ret", "buyout", "ads", "storage", "tax", "batch"].reduce((a, id) => {
+      a[id] = document.getElementById(id);
+      return a;
+    }, {});
+
+    const fmt = (n) => Math.round(n).toLocaleString("ru-RU") + " ₽";
+
+    function calc() {
+      const price = Number(els.price.value) || 0;
+      const cost = Number(els.cost.value) || 0;
+      const commPct = (Number(els.comm.value) || 0) / 100;
+      const logi = Number(els.logi.value) || 0;
+      const ret = Number(els.ret.value) || 0;
+      const buyout = Math.max(1, Math.min(100, Number(els.buyout.value) || 100)) / 100;
+      const adsPct = (Number(els.ads.value) || 0) / 100;
+      const storage = Number(els.storage.value) || 0;
+      const taxPct = Number(els.tax.value) || 0;
+      const batch = Math.max(1, Number(els.batch.value) || 1);
+
+      const effLogi = logi / buyout + ((1 - buyout) / buyout) * ret;
+      const commRub = price * commPct;
+      const adsRub = price * adsPct;
+      const taxRub = price * taxPct;
+      const totalExp = cost + commRub + effLogi + adsRub + storage + taxRub;
+      const profit = price - totalExp;
+      const margin = price > 0 ? (profit / price) * 100 : 0;
+      const roi = cost > 0 ? (profit / cost) * 100 : 0;
+      const denom = Math.max(0.05, 1 - commPct - adsPct - taxPct);
+      const breakEven = (cost + effLogi + storage) / denom;
+
+      document.getElementById("outProfit").textContent = fmt(profit);
+      document.getElementById("outBatch").textContent = fmt(profit * batch);
+      document.getElementById("outMargin").textContent = margin.toFixed(1) + "%";
+      document.getElementById("outRoi").textContent = roi.toFixed(0) + "%";
+
+      const kpiUnit = document.getElementById("kpiUnit");
+      kpiUnit.className = "kpi " + (profit >= 0 ? "good" : "bad");
+
+      document.getElementById("details").innerHTML = `
+        <div class="det-row"><span>Комиссия ${mp}</span><strong>${fmt(commRub)}</strong></div>
+        <div class="det-row"><span>Логистика с учётом выкупа</span><strong>${fmt(effLogi)}</strong></div>
+        <div class="det-row"><span>Реклама (ДРР)</span><strong>${fmt(adsRub)}</strong></div>
+        <div class="det-row"><span>Налог + хранение</span><strong>${fmt(taxRub + storage)}</strong></div>
+        <div class="det-row"><span>Точка безубыточности (мин. цена)</span><strong>${fmt(breakEven)}</strong></div>
+      `;
+
+      return { mp, price, cost, commRub, effLogi, adsRub, storage, taxRub, profit, margin, roi, breakEven, batch };
+    }
+
+    document.querySelectorAll(".mp-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".mp-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        mp = b.dataset.mp;
+        els.comm.value = mp === "WB" ? 23 : 19;
+        els.logi.value = mp === "WB" ? 95 : 110;
+        calc();
+      });
+    });
+
+    Object.values(els).forEach((el) => el.addEventListener("input", calc));
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      const r = calc();
+      const text = `Расчёт ${r.mp}:\nЦена: ${fmt(r.price)} | Закупка: ${fmt(r.cost)}\nПрибыль/шт: ${fmt(r.profit)} (маржа ${r.margin.toFixed(1)}%, ROI ${r.roi.toFixed(0)}%)\nС партии (${r.batch} шт): ${fmt(r.profit * r.batch)}\nМин. цена (в ноль): ${fmt(r.breakEven)}`;
+      await navigator.clipboard.writeText(text);
+      const btn = document.getElementById("copyBtn");
+      btn.textContent = "Скопировано ✓";
+      setTimeout(() => (btn.textContent = "Скопировать расчёт"), 1500);
+    });
+
+    document.getElementById("csvBtn").addEventListener("click", () => {
+      const r = calc();
+      const rows = [
+        ["Параметр", "Значение"],
+        ["Маркетплейс", r.mp],
+        ["Цена продажи (руб)", r.price],
+        ["Закупка (руб)", r.cost],
+        ["Комиссия (руб)", Math.round(r.commRub)],
+        ["Логистика с выкупом (руб)", Math.round(r.effLogi)],
+        ["Реклама ДРР (руб)", Math.round(r.adsRub)],
+        ["Хранение (руб)", r.storage],
+        ["Налог (руб)", Math.round(r.taxRub)],
+        ["Чистая прибыль / шт (руб)", Math.round(r.profit)],
+        ["Прибыль с партии (руб)", Math.round(r.profit * r.batch)],
+        ["Маржа (%)", r.margin.toFixed(1)],
+        ["ROI (%)", r.roi.toFixed(0)],
+        ["Точка безубыточности (руб)", Math.round(r.breakEven)]
+      ];
+      const csv = "\uFEFF" + rows.map((line) => line.join(";")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
+      a.download = `unit-${r.mp.toLowerCase()}.csv`;
+      a.click();
+    });
+
+    calc();
+  </script>
+</body>
+</html>

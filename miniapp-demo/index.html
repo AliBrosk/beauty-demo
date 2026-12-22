@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Букет 30 — Демо Telegram Mini App (каталог с корзиной)</title>
+  <script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+  <style>
+    :root {
+      --bg: #f6f7f5;
+      --card: #ffffff;
+      --text: #18201b;
+      --muted: #647068;
+      --accent: #2e6f56;
+      --accent-soft: #e6f2ec;
+      --border: #e4e9e5;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 92px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app { max-width: 480px; margin: 0 auto; padding: 14px; }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .brand h1 { font-size: 20px; letter-spacing: -0.02em; }
+    .brand small { font-size: 12px; color: var(--muted); }
+    .pill-demo {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    .cats {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+    .cat {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .cat.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .thumb {
+      height: 118px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      position: relative;
+    }
+    .tag {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 3px 7px;
+      border-radius: 999px;
+      color: var(--text);
+    }
+
+    .item-body {
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .item-title { font-size: 13.5px; font-weight: 700; line-height: 1.25; }
+    .item-desc { font-size: 11.5px; color: var(--muted); margin: 4px 0 10px; flex: 1; }
+    .item-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .price { font-size: 14px; font-weight: 800; }
+
+    .add-btn {
+      border: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 13px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .qty-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 10px;
+      padding: 4px 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .qty-ctrl button {
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .cart-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: rgba(246, 247, 245, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px;
+      z-index: 20;
+    }
+    .cart-btn {
+      max-width: 480px;
+      margin: 0 auto;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .cart-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .sheet-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 20, 17, 0.5);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 40;
+    }
+    .sheet-bg.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border-radius: 22px 22px 0 0;
+      padding: 18px 16px 24px;
+      max-height: 86vh;
+      overflow-y: auto;
+    }
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .close-btn {
+      border: none;
+      background: var(--bg);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .cart-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .field {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    .submit-btn {
+      width: 100%;
+      margin-top: 14px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Букет 30</h1>
+        <small>Доставка по Астрахани за 60 мин</small>
+      </div>
+      <span class="pill-demo">Telegram Mini App</span>
+    </header>
+
+    <div class="cats" id="cats">
+      <button class="cat active" data-cat="all">Все</button>
+      <button class="cat" data-cat="bouquet">Букеты</button>
+      <button class="cat" data-cat="box">Коробки</button>
+      <button class="cat" data-cat="gift">Подарки</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="cart-bar">
+    <button class="cart-btn" id="openCartBtn" disabled>
+      <span id="cartCountLabel">Корзина пуста</span>
+      <span id="cartTotalLabel">0 ₽</span>
+    </button>
+  </div>
+
+  <div class="sheet-bg" id="sheetBg">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2>Ваш заказ</h2>
+        <button class="close-btn" id="closeSheet">✕</button>
+      </div>
+      <div id="cartLines"></div>
+      <input class="field" id="custAddr" placeholder="Адрес доставки (улица, дом, кв.)" />
+      <input class="field" id="custComment" placeholder="Текст открытки или комментарий" />
+      <button class="submit-btn" id="submitOrder">Оформить заказ</button>
+    </div>
+  </div>
+
+  <script>
+    const SHOP_TG = "your_shop_bot"; // заменяется на ник бота/продавца
+    const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+    if (tg) { tg.ready(); tg.expand(); }
+
+    const items = [
+      { id: 1, cat: "bouquet", title: "Нежный рассвет", desc: "15 роз + эвкалипт", price: 2490, emoji: "💐", bg: "linear-gradient(135deg,#fce7f3,#f5d0fe)", tag: "Хит" },
+      { id: 2, cat: "bouquet", title: "Белое облако", desc: "Пышные хризантемы, 7 шт.", price: 1890, emoji: "🤍", bg: "linear-gradient(135deg,#f1f5f9,#e2e8f0)", tag: "" },
+      { id: 3, cat: "box", title: "Шляпная коробка M", desc: "Кустовые розы + гортензия", price: 3200, emoji: "🌷", bg: "linear-gradient(135deg,#ffe4e6,#fecdd3)", tag: "Новинка" },
+      { id: 4, cat: "box", title: "Комплимент Mini", desc: "Компактный букет в стакане", price: 1290, emoji: "🌸", bg: "linear-gradient(135deg,#fae8ff,#f3e8ff)", tag: "" },
+      { id: 5, cat: "gift", title: "Клубника в шоколаде", desc: "Набор 9 шт., свежая ягода", price: 1650, emoji: "🍓", bg: "linear-gradient(135deg,#fee2e2,#fecaca)", tag: "Хит" },
+      { id: 6, cat: "gift", title: "Открытка + шары", desc: "3 фольгированных шара", price: 950, emoji: "🎈", bg: "linear-gradient(135deg,#e0f2fe,#bae6fd)", tag: "" }
+    ];
+
+    let activeCat = "all";
+    const cart = {};
+    const fmt = (n) => n.toLocaleString("ru-RU") + " ₽";
+
+    function renderGrid() {
+      const grid = document.getElementById("grid");
+      const filtered = activeCat === "all" ? items : items.filter((i) => i.cat === activeCat);
+      grid.innerHTML = filtered.map((item) => {
+        const qty = cart[item.id] || 0;
+        const ctrl = qty === 0
+          ? `<button class="add-btn" data-add="${item.id}">+ В корзину</button>`
+          : `<div class="qty-ctrl"><button data-dec="${item.id}">−</button><span>${qty}</span><button data-add="${item.id}">+</button></div>`;
+        return `
+          <div class="item">
+            <div class="thumb" style="background:${item.bg}">
+              ${item.tag ? `<span class="tag">${item.tag}</span>` : ""}
+              ${item.emoji}
+            </div>
+            <div class="item-body">
+              <div class="item-title">${item.title}</div>
+              <div class="item-desc">${item.desc}</div>
+              <div class="item-foot">
+                <span class="price">${fmt(item.price)}</span>
+                ${ctrl}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      grid.querySelectorAll("[data-add]").forEach((b) => b.addEventListener("click", () => {
+        const id = Number(b.dataset.add);
+        cart[id] = (cart[id] || 0) + 1;
+        updateAll();
+      }));
+      grid.querySelectorAll("[data-dec]").forEach((b) => b.addEventListener("click", () => {
+        const id = Number(b.dataset.dec);
+        cart[id] = Math.max(0, (cart[id] || 0) - 1);
+        if (cart[id] === 0) delete cart[id];
+        updateAll();
+      }));
+    }
+
+    function getCartStats() {
+      let count = 0, total = 0;
+      const entries = [];
+      for (const id of Object.keys(cart)) {
+        const item = items.find((i) => i.id === Number(id));
+        const q = cart[id];
+        count += q;
+        total += item.price * q;
+        entries.push({ item, q });
+      }
+      return { count, total, entries };
+    }
+
+    function updateAll() {
+      renderGrid();
+      const { count, total, entries } = getCartStats();
+      const btn = document.getElementById("openCartBtn");
+      btn.disabled = count === 0;
+      document.getElementById("cartCountLabel").textContent = count === 0 ? "Корзина пуста" : `Корзина (${count})`;
+      document.getElementById("cartTotalLabel").textContent = fmt(total);
+
+      document.getElementById("cartLines").innerHTML = entries.map((e) =>
+        `<div class="cart-line"><span>${e.item.title} × ${e.q}</span><strong>${fmt(e.item.price * e.q)}</strong></div>`
+      ).join("") + `<div class="cart-line"><strong>Итого</strong><strong>${fmt(total)}</strong></div>`;
+    }
+
+    document.querySelectorAll(".cat").forEach((c) => {
+      c.addEventListener("click", () => {
+        document.querySelectorAll(".cat").forEach((x) => x.classList.remove("active"));
+        c.classList.add("active");
+        activeCat = c.dataset.cat;
+        renderGrid();
+      });
+    });
+
+    const sheetBg = document.getElementById("sheetBg");
+    document.getElementById("openCartBtn").addEventListener("click", () => sheetBg.classList.add("open"));
+    document.getElementById("closeSheet").addEventListener("click", () => sheetBg.classList.remove("open"));
+    sheetBg.addEventListener("click", (e) => { if (e.target === sheetBg) sheetBg.classList.remove("open"); });
+
+    document.getElementById("submitOrder").addEventListener("click", () => {
+      const { total, entries } = getCartStats();
+      const addr = document.getElementById("custAddr").value.trim() || "Не указан";
+      const comment = document.getElementById("custComment").value.trim();
+      const payload = {
+        items: entries.map((e) => ({ title: e.item.title, qty: e.q, price: e.item.price })),
+        total, address: addr, comment
+      };
+      if (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        tg.sendData(JSON.stringify(payload));
+        tg.close();
+        return;
+      }
+      const lines = ["Новый заказ (демо Mini App):", ...entries.map((e) => `• ${e.item.title} × ${e.q} = ${fmt(e.item.price * e.q)}`), `Итого: ${fmt(total)}`, `Адрес: ${addr}`];
+      if (comment) lines.push(`Комментарий: ${comment}`);
+      window.open(`https://t.me/${SHOP_TG}?text=${encodeURIComponent(lines.join("\n"))}`, "_blank");
+    });
+
+    updateAll();
+  </script>
+</body>
+</html>
